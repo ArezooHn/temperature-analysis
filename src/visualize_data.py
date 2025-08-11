@@ -23,3 +23,23 @@ plt.tight_layout()
 
 # نمایش نمودار
 plt.show()
+
+
+# محاسبه میانگین دما برای هر ماه (تمام سال‌ها)
+monthly_avg = df.groupby('month')['avg_temp_c'].mean()
+
+# رسم نمودار میله‌ای میانگین دما برای هر ماه
+plt.figure(figsize=(8, 5))
+monthly_avg.plot(kind='bar', color='skyblue')
+
+plt.title("Average Temperature by Month (All Years)")
+plt.xlabel("Month")
+plt.ylabel("Avg Temperature (°C)")
+plt.xticks(rotation=0)
+plt.grid(axis='y')
+
+plt.tight_layout()
+
+# ذخیره نمودار میله‌ای
+plt.savefig("outputs/monthly_avg_temperature_barplot.png")
+plt.show()

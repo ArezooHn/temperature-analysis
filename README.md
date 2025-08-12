@@ -1,6 +1,7 @@
 # Monthly Temperature Data Simulation 🌡️
 
 This project generates, analyzes, and visualizes monthly average temperature data over multiple years.
+All datasets are **synthetically generated** by this script — no external raw data sources are used.
 
 ---
 
@@ -9,29 +10,33 @@ This project generates, analyzes, and visualizes monthly average temperature dat
 ```
 project001/
 │
-├── data/                 # Input and raw/generated CSV files
-│   └── monthly_temperature.csv
+├── data/                       # Data storage
+│   ├── raw/                    # Placeholder for raw data (if needed later)
+│   └── generated/              # Generated synthetic datasets
+│       └── monthly_temperature_generated.csv
 │
-├── outputs/              # Outputs: charts, cleaned data, reports
-│   └── temperature_plot.png
+├── outputs/                    # Outputs: charts, cleaned data, reports
+│   └── figures/                # Saved plots
+│       └── monthly_avg_temperature_linechart.png
 │
-├── src/                  # Source Python scripts
-│   ├── load_data.py
-│   ├── analyze_data.py
-│   └── visualize_data.py
+├── src/                        # Source Python scripts
+│   ├── load_data.py             # Data generation
+│   ├── analyze_data.py          # Data analysis
+│   └── visualize_data.py        # Data visualization
 │
-├── requirements.txt      # Python package dependencies
-└── README.md             # Project description and usage guide
+├── requirements.txt             # Python package dependencies
+└── README.md                    # Project description and usage guide
 ```
 
 ---
 
 ## 🔧 Features
 
-- Generates synthetic temperature data for years 2020–2024
-- Saves data as a well-structured CSV
+- Generates synthetic monthly average temperature data for years **2020–2024**
+- Saves generated dataset to `data/generated/`
 - Computes yearly average temperatures
-- Plots temperature trends over time using line charts
+- Plots temperature trends over time using line charts and bar chart
+- Saves plots in `outputs/figures/`
 
 ---
 
@@ -63,8 +68,13 @@ project001/
 
 After running the full pipeline, the following files will be created:
 
-- `data/monthly_temperature.csv` → generated dataset  
-- `outputs/temperature_plot.png` → temperature trend chart
+- **Generated dataset** →  
+  `data/generated/monthly_temperature_generated.csv`
+  
+- **Temperature trend line chart** →  
+  `outputs/figures/monthly_avg_temperature_linechart.png`
+  `outputs/figures/monthly_avg_temperature_barplot.png`
+
 
 ---
 

@@ -27,7 +27,7 @@ for year in years:
 df = pd.DataFrame(rows, columns=["year", "month", "avg_temp_c"])
 
 # ذخیره فایل CSV
-df.to_csv("monthly_temperature.csv", index=False)
+df.to_csv("data/generated/monthly_temperature_generated.csv", index=False)
 
 # نمایش چند سطر اول برای بررسی
 print(df.head())

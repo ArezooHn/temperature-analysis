@@ -2,7 +2,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 # خواندن فایل
-df = pd.read_csv("data/monthly_temperature.csv")
+df = pd.read_csv("data/generated/monthly_temperature_generated.csv")
 
 # ساخت ستون ترکیبی سال-ماه
 df["year_month"] = df["year"].astype(str) + "-" + df["month"].astype(str).str.zfill(2)
@@ -21,7 +21,8 @@ plt.grid(True)
 # بهبود فشردگی نمودار
 plt.tight_layout()
 
-# نمایش نمودار
+# ذخیره و نمایش نمودار خطی
+plt.savefig("outputs/figures/monthly_avg_temperature_linechart.png")
 plt.show()
 
 
@@ -41,5 +42,5 @@ plt.grid(axis='y')
 plt.tight_layout()
 
 # ذخیره نمودار میله‌ای
-plt.savefig("outputs/monthly_avg_temperature_barplot.png")
+plt.savefig("outputs/figures/monthly_avg_temperature_barplot.png")
 plt.show()
